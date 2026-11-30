@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer - AgriConnect</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🛒 Buyer Portal</h1>
+        <h2>AgriConnect Marketplace</h2>
+        <p>Connect directly with farmers</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="farmer.html">Farmer</a>
+        <a href="buyer.html">Buyer</a>
+        <a href="bids.html">Digital Bidding</a>
+        <a href="ai.html">AI Assistant</a>
+    </nav>
+
+    <div class="container">
+
+        <h2>Buyer Registration</h2>
+
+        <form id="buyerForm">
+
+            <label>Buyer Name:</label>
+            <input type="text" id="buyerName"
+                   placeholder="Enter your name" required>
+
+            <label>Phone Number:</label>
+            <input type="tel" id="buyerPhone"
+                   placeholder="Enter phone number" required>
+
+            <label>Location:</label>
+            <input type="text" id="buyerLocation"
+                   placeholder="Enter your location" required>
+
+            <label>Crop Required:</label>
+            <select id="requiredCrop" required>
+                <option value="">Select Crop</option>
+                <option value="Rice">Rice</option>
+                <option value="Wheat">Wheat</option>
+                <option value="Maize">Maize</option>
+                <option value="Tomato">Tomato</option>
+                <option value="Potato">Potato</option>
+                <option value="Onion">Onion</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Required Quantity (kg):</label>
+            <input type="number" id="requiredQuantity"
+                   placeholder="Enter quantity" min="1" required>
+
+            <button type="submit">Register as Buyer</button>
+
+        </form>
+
+        <div id="buyerResult"></div>
+
+        <div class="card">
+            <h2>🌾 Available Crops</h2>
+            <div id="buyerCropList"></div>
+        </div>
+
+    </div>
+
+    <footer>
+        <h3>AgriConnect 🌱</h3>
+        <p>Connecting Farmers Directly with Buyers</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

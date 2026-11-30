@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AgriConnect AI Assistant</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef7ee;
+            margin: 0;
+        }
+
+        header {
+            background: #176b36;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        .container {
+            max-width: 650px;
+            background: white;
+            margin: 35px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #ccc;
+        }
+
+        #chatBox {
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        .user {
+            background: #d5eddb;
+            text-align: right;
+        }
+
+        .ai {
+            background: #eeeeee;
+        }
+
+        input {
+            width: 72%;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px;
+            background: #176b36;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 AgriConnect AI</h1>
+    <p>Intelligent Agricultural Marketplace Assistant</p>
+</header>
+
+<div class="container">
+
+    <h2>AI Marketplace Assistant</h2>
+
+    <p>Ask me about crops, prices and bidding!</p>
+
+    <div id="chatBox">
+        <div class="message ai">
+            Hello! Welcome to AgriConnect AI.
+            How can I help you today?
+        </div>
+    </div>
+
+    <input type="text" id="userInput"
+    placeholder="Ask your question...">
+
+    <button onclick="sendMessage()">Send</button>
+
+</div>
+
+<script>
+
+function sendMessage() {
+
+    let input = document.getElementById("userInput");
+    let question = input.value.trim();
+
+    if (question === "") {
+        alert("Please enter your question");
+        return;
+    }
+
+    let chatBox = document.getElementById("chatBox");
+
+    chatBox.innerHTML +=
+        `<div class="message user">
+            ${question}
+        </div>`;
+
+    let reply = getAIResponse(question);
+
+    chatBox.innerHTML +=
+        `<div class="message ai">
+            ${reply}
+        </div>`;
+
+    input.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function getAIResponse(question) {
+
+    question = question.toLowerCase();
+
+    if (question.includes("price")) {
+        return "You can compare crop prices from different buyers before accepting a bid.";
+    }
+
+    else if (question.includes("bid")) {
+        return "Buyers can submit their price offers. Farmers can compare bids and select a suitable offer.";
+    }
+
+    else if (question.includes("tomato")) {
+        return "You can list tomatoes with their quantity, quality and expected price in the marketplace.";
+    }
+
+    else if (question.includes("farmer")) {
+        return "Farmers can register, list crops and connect directly with buyers.";
+    }
+
+    else if (question.includes("buyer")) {
+        return "Buyers can browse available crops and submit competitive bids.";
+    }
+
+    else if (question.includes("hello") ||
+             question.includes("hi")) {
+        return "Hello! Welcome to AgriConnect. How can I help you?";
+    }
+
+    else {
+        return "I can help with crop listings, prices, buyers and bidding. Please ask a related question.";
+    }
+}
+
+</script>
+
+</body>
+</html>

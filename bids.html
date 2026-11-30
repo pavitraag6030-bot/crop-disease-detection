@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AgroVision - Smart Agriculture</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f0f7ed;
+    color: #263b2b;
+}
+
+header {
+    background: linear-gradient(120deg,#104d2b,#42a85a);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+header h1 {
+    font-size: 35px;
+}
+
+nav {
+    background: #173d29;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #d0dfd0;
+}
+
+h2 {
+    color: #238044;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #bbb;
+    border-radius: 7px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #238044;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #14572d;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #e5f5e8;
+    border-radius: 10px;
+    display: none;
+}
+
+footer {
+    background: #173d29;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌿 AgroVision</h1>
+    <h3>Smart Farming, Better Future</h3>
+    <p>Technology for Healthy Crops and Happy Farmers</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#farmer">Farmer Details</a>
+    <a href="#about">About Us</a>
+</nav>
+
+<div class="container">
+
+<div class="card" id="home">
+    <h2>Welcome to AgroVision</h2>
+    <p>
+    A smart agriculture platform designed
+    to support farmers with crop health
+    information and disease prevention guidance.
+    </p>
+</div>
+
+<div class="card" id="farmer">
+
+    <h2>👨‍🌾 Farmer Registration</h2>
+
+    <label>Farmer Name</label>
+    <input type="text" id="name"
+    placeholder="Enter your name">
+
+    <label>Village Name</label>
+    <input type="text" id="village"
+    placeholder="Enter your village">
+
+    <label>Select Crop</label>
+    <select id="crop">
+        <option value="">Choose Crop</option>
+        <option value="Tomato">Tomato</option>
+        <option value="Potato">Potato</option>
+        <option value="Rice">Rice</option>
+        <option value="Maize">Maize</option>
+        <option value="Chilli">Chilli</option>
+    </select>
+
+    <label>Crop Problem</label>
+    <select id="problem">
+        <option value="">Select Problem</option>
+        <option value="Yellow leaves">Yellow Leaves</option>
+        <option value="Leaf spots">Leaf Spots</option>
+        <option value="Wilting">Wilting</option>
+        <option value="Leaf curling">Leaf Curling</option>
+        <option value="No visible symptoms">No Visible Symptoms</option>
+    </select>
+
+    <button onclick="checkCrop()">
+        Get Crop Guidance
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<div class="card" id="about">
+    <h2>🌾 About Our Project</h2>
+    <p>
+    AgroVision aims to provide farmers with
+    accessible crop health information.
+    It helps farmers understand common crop
+    problems and learn preventive practices.
+    </p>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 AgroVision</p>
+    <p>Growing Smarter, Growing Together 🌱</p>
+</footer>
+
+<script>
+
+function checkCrop() {
+
+    let name = document.getElementById("name").value;
+    let village = document.getElementById("village").value;
+    let crop = document.getElementById("crop").value;
+    let problem = document.getElementById("problem").value;
+
+    if(name === "" || village === "" ||
+       crop === "" || problem === "") {
+        alert("Please fill all the details!");
+        return;
+    }
+
+    let guidance = "";
+
+    if(problem === "Yellow leaves") {
+        guidance = "Yellow leaves may be related to nutrient deficiency, watering problems or disease. Check soil and plant health.";
+    }
+    else if(problem === "Leaf spots") {
+        guidance = "Leaf spots can have several causes, including fungal or bacterial diseases. Seek local agricultural guidance.";
+    }
+    else if(problem === "Wilting") {
+        guidance = "Check soil moisture, drainage and roots. Wilting can have different causes.";
+    }
+    else if(problem === "Leaf curling") {
+        guidance = "Leaf curling may be caused by pests, viruses or environmental stress. Inspect the plant carefully.";
+    }
+    else {
+        guidance = "Continue regular crop monitoring and follow good farming practices.";
+    }
+
+    let result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML =
+    "<h3>🌱 Farmer Report</h3>" +
+    "<p><b>Name:</b> " + name + "</p>" +
+    "<p><b>Village:</b> " + village + "</p>" +
+    "<p><b>Crop:</b> " + crop + "</p>" +
+    "<p><b>Reported Problem:</b> " + problem + "</p>" +
+    "<h3>Crop Guidance</h3>" +
+    "<p>" + guidance + "</p>" +
+    "<p><b>Note:</b> This is general guidance, not a confirmed disease diagnosis.</p>";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farmer Section</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #e8f5e9;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 400px;
+            margin: auto;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 10px;
+            width: 85%;
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Farmer Details</h1>
+        <p>Welcome to Crop Disease Detection System</p>
+
+        <form>
+            <input type="text" placeholder="Enter Farmer Name" required>
+
+            <input type="text" placeholder="Enter Village Name" required>
+
+            <input type="tel" placeholder="Enter Mobile Number" required>
+
+            <select required>
+                <option value="">Select Crop</option>
+                <option>Rice</option>
+                <option>Wheat</option>
+                <option>Tomato</option>
+                <option>Potato</option>
+                <option>Cotton</option>
+            </select>
+
+            <button type="button" onclick="alert('Farmer Details Submitted Successfully!')">
+                Submit
+            </button>
+        </form>
+    </div>
+
+</body>
+</html>

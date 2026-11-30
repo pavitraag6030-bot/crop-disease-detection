@@ -1,0 +1,116 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #edf5ec;
+    color: #263b2b;
+}
+
+header {
+    background: linear-gradient(120deg, #104d2b, #42a85a);
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+header h1 {
+    font-size: 35px;
+}
+
+nav {
+    background: #173d29;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #a8e6a8;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+}
+
+.welcome {
+    background: #d7edda;
+    padding: 30px;
+    text-align: center;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #d0dfd0;
+}
+
+h2 {
+    color: #238044;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #b8cbb8;
+    border-radius: 8px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: #238044;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #14572d;
+}
+
+#result {
+    display: none;
+    background: #e5f5e8;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+footer {
+    background: #173d29;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    nav a {
+        margin: 6px;
+        font-size: 14px;
+    }
+}
